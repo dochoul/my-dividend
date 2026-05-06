@@ -1,5 +1,5 @@
 import { DividendEntry, DividendStatus } from "@/lib/types";
-import { formatKoreanDate, getDividendStatus, getTodayKST } from "@/lib/utils";
+import { calcDaysUntil, formatKoreanDate, getDividendStatus, getTodayKST } from "@/lib/utils";
 
 interface Props {
   current: DividendEntry;
@@ -16,7 +16,7 @@ const STATUS_CONFIG: Record<
   payment: { bg: "bg-green-50 border-green-300",   text: "text-green-900",  icon: "🎉" },
 };
 
-function getMessage(status: DividendStatus, entry: DividendEntry): string {
+function getMessage(status: DividendStatus, entry: DividendEntry, daysToEx: number): string {
   const exDate = formatKoreanDate(entry.exDividendDate);
   const payDate = formatKoreanDate(entry.paymentDate);
 
@@ -24,7 +24,7 @@ function getMessage(status: DividendStatus, entry: DividendEntry): string {
     case "safe":
       return `${entry.month}월 배당 — ${exDate}까지 보유하면 이번 달 배당 받아요`;
     case "urgent":
-      return `배당락일이 얼마 안 남았어요! ${exDate}까지 서두르세요 🏃`;
+      return `배당락일이 ${daysToEx}일 남았어요. 서두르세요!`;
     case "today":
       return `오늘(${exDate})이 배당락 마지막 날이에요!`;
     case "passed":
@@ -37,8 +37,9 @@ function getMessage(status: DividendStatus, entry: DividendEntry): string {
 export default function StatusMessage({ current }: Props) {
   const today = getTodayKST();
   const status = getDividendStatus(today, current.exDividendDate, current.paymentDate);
+  const daysToEx = calcDaysUntil(today, current.exDividendDate);
   const config = STATUS_CONFIG[status];
-  const message = getMessage(status, current);
+  const message = getMessage(status, current, daysToEx);
 
   return (
     <div className={`rounded-2xl border px-6 py-4 ${config.bg}`}>

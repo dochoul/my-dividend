@@ -1,16 +1,16 @@
 {
   "current": {
-    "year": 2025,
+    "year": 2026,
     "month": 5,
-    "exDividendDate": "2025-05-28",
-    "paymentDate": "2025-06-16",
+    "exDividendDate": "2026-05-28",
+    "paymentDate": "2026-06-16",
     "amountPerShare": 23
   },
   "history": [
-    { "year": 2025, "month": 4, "exDividendDate": "2025-04-28", "paymentDate": "2025-05-16", "amountPerShare": 21 },
-    { "year": 2025, "month": 3, "exDividendDate": "2025-03-27", "paymentDate": "2025-04-16", "amountPerShare": 19 },
-    { "year": 2025, "month": 2, "exDividendDate": "2025-02-26", "paymentDate": "2025-03-17", "amountPerShare": 22 },
-    { "year": 2025, "month": 1, "exDividendDate": "2025-01-28", "paymentDate": "2025-02-17", "amountPerShare": 18 },
-    { "year": 2024, "month": 12, "exDividendDate": "2024-12-27", "paymentDate": "2025-01-16", "amountPerShare": 25 }
+    { "year": 2026, "month": 4, "exDividendDate": "2026-04-28", "paymentDate": "2026-05-16", "amountPerShare": 21 },
+    { "year": 2026, "month": 3, "exDividendDate": "2026-03-27", "paymentDate": "2026-04-16", "amountPerShare": 19 },
+    { "year": 2026, "month": 2, "exDividendDate": "2026-02-26", "paymentDate": "2026-03-17", "amountPerShare": 22 },
+    { "year": 2026, "month": 1, "exDividendDate": "2026-01-28", "paymentDate": "2026-02-17", "amountPerShare": 18 },
+    { "year": 2025, "month": 12, "exDividendDate": "2025-12-27", "paymentDate": "2026-01-16", "amountPerShare": 25 }
   ]
 }
